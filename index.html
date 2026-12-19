@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous le Sapin — Listes de Noël</title>
+<meta name="description" content="Crée ta liste de Noël, partage-la et garde la surprise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+:root{--vert:#124226;--vert2:#1d5a37;--or:#e8b84a;--rouge:#c0262d;--creme:#fbf7ec;--texte:#1b3a28;--gris:#5d7466}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--creme);color:var(--texte);line-height:1.5}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-weight:600}
+a{color:inherit;text-decoration:none}
+header{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:56px 24px 0;max-width:1100px;margin:auto;color:#fff}
+.logo{font-size:1.4rem}
+nav a{margin-left:14px;font-size:.9rem}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:600;border:1px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:#3b2a06;box-shadow:0 8px 20px -8px #0006}
+.btn-ligne{border-color:#fff5;color:#fff}
+.btn-vert{background:var(--vert);color:#fff}
+.hero{position:relative;overflow:hidden;background:var(--vert);color:#fff;padding:150px 24px 90px}
+.hero-in{position:relative;z-index:10;max-width:1000px;margin:auto}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 10px,#fff 10px 20px)}
+.compte{display:inline-block;background:var(--rouge);padding:8px 16px;border-radius:99px;font-size:.8rem;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.05;font-weight:500;max-width:700px}
+h1 em{color:var(--or)}
+.hero p{margin-top:22px;max-width:560px;color:#ffffffc4;font-size:1.1rem}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.deco{position:absolute;z-index:5;font-size:4.5rem;bottom:20px;right:24px;opacity:.9}
+.deco2{left:24px;right:auto;font-size:3.2rem;opacity:.8}
+/* guirlande */
+.garland{position:absolute;top:0;left:0;right:0;height:50px;z-index:20;display:flex;justify-content:space-between;padding:0 4px;pointer-events:none}
+.garland::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:#fff5}
+.garland i{display:block;width:12px;height:12px;border-radius:50%;margin-top:4px;animation:tw 1.6s ease-in-out infinite}
+.garland i:nth-child(even){transform:translateY(8px)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+/* neige */
+.neige{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.neige b{position:absolute;top:-30px;color:#ffffffb0;font-weight:400;animation:chute linear infinite}
+@keyframes chute{0%{transform:translate(0,-5vh) rotate(0)}50%{transform:translate(24px,50%) rotate(140deg)}100%{transform:translate(-14px,640px) rotate(280deg);opacity:.2}}
+section.f{max-width:1000px;margin:auto;padding:70px 24px;text-align:center}
+.eyebrow{color:var(--rouge);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:10px}
+.grille{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px;text-align:left}
+.carte{background:#fff;border:1px solid #e6dfc9;border-radius:18px;padding:24px;box-shadow:0 10px 30px -22px #0008}
+.carte span{color:var(--or);font-family:Fraunces,serif;font-style:italic}
+.carte h3{font-size:1.4rem;margin:14px 0 8px}
+.carte p{font-size:.9rem;color:var(--gris)}
+.fin{background:#f3ecd6;border-block:1px solid #e6dfc9;padding:60px 24px;text-align:center}
+footer{text-align:center;padding:30px 24px;font-size:.8rem;color:var(--gris)}
+/* lecteur Spotify */
+footer{padding-bottom:110px}
+.musique{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#124226f2;backdrop-filter:blur(8px);padding:8px 12px;display:flex;align-items:center;gap:10px;justify-content:center;border-top:2px solid var(--or);transition:transform .25s}
+.musique iframe{border:0;border-radius:12px;width:100%;max-width:520px;height:80px}
+.musique.ferme{transform:translateY(calc(100% - 38px))}
+.musique button{position:absolute;right:10px;top:-34px;background:var(--vert);color:#fff;border:1px solid var(--or);border-radius:99px 99px 0 0;padding:6px 14px;font:600 .75rem "DM Sans",sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.garland i,.neige b{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">🎄 Sous le Sapin</a>
+  <nav><a href="https://wishlist-under-the-tree.lovable.app/connexion">Se connecter</a><a class="btn btn-or" style="padding:8px 16px" href="https://wishlist-under-the-tree.lovable.app/inscription">Créer un compte</a></nav>
+</header>
+
+<div class="hero">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="neige" id="neige" aria-hidden="true"></div>
+  <div class="deco" aria-hidden="true">🎄</div>
+  <div class="deco deco2" aria-hidden="true">⛄</div>
+  <div class="hero-in">
+    <div class="compte" id="compte" hidden></div>
+    <h1>Des envies bien rangées.<br><em>Des surprises bien gardées.</em></h1>
+    <p>Crée ta liste de Noël, partage-la d’un lien et laisse chacun réserver son cadeau en toute discrétion. Toi, tu gardes la magie de la surprise. 🎅</p>
+    <div class="cta">
+      <a class="btn btn-or" href="https://wishlist-under-the-tree.lovable.app/inscription">Créer un compte →</a>
+      <a class="btn btn-ligne" href="https://wishlist-under-the-tree.lovable.app/connexion">Se connecter</a>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<section class="f">
+  <p class="eyebrow">Simple comme un bonjour</p>
+  <h2>Tout ce qu’il faut pour gâter vos proches 🎁</h2>
+  <div class="grille">
+    <div class="carte"><span>01</span><h3>Notez toutes vos envies</h3><p>Nom, description, prix, priorité, lien et image : chaque cadeau a sa petite fiche.</p></div>
+    <div class="carte"><span>02</span><h3>Partagez d’un seul lien</h3><p>Activez ou coupez le partage quand vous voulez. Votre liste reste sous votre contrôle.</p></div>
+    <div class="carte"><span>03</span><h3>Gardez la surprise</h3><p>Les proches réservent en privé. Le propriétaire ne voit ni qui ni quoi.</p></div>
+  </div>
+</section>
+
+<div class="fin">
+  <h2>Cette année, offrez juste. 🎅</h2>
+  <p style="margin:14px 0 26px;color:var(--gris)">Votre première liste vous attend. Ajoutez vos envies et invitez ceux que vous aimez.</p>
+  <a class="btn btn-vert" href="https://wishlist-under-the-tree.lovable.app/inscription">Commencer ma liste →</a>
+</div>
+<footer>🎄 Sous le Sapin — Des listes avec amour, des surprises avec soin. Joyeuses fêtes !</footer>
+
+<div class="musique" id="musique">
+  <button type="button" id="musique-btn" aria-expanded="true">🎵 Réduire la musique</button>
+  <iframe title="Musique de Noël — Spotify" src="https://open.spotify.com/embed/track/2FRnf9qhLbvw8fu4IBXx78?utm_source=generator" allow="autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture" loading="eager"></iframe>
+</div>
+
+<script>
+// Bouton réduire / afficher la musique
+var m=document.getElementById("musique"),mb=document.getElementById("musique-btn");
+mb.addEventListener("click",function(){var ferme=m.classList.toggle("ferme");mb.textContent=ferme?"🎵 Afficher la musique":"🎵 Réduire la musique";mb.setAttribute("aria-expanded",String(!ferme))});
+// Guirlande
+var couleurs=["#c0262d","#e8b84a","#2fa862","#fff7e0"],g=document.getElementById("garland");
+for(var i=0;i<26;i++){var b=document.createElement("i");b.style.background=couleurs[i%4];b.style.boxShadow="0 0 10px 2px "+couleurs[i%4];b.style.animationDelay=(i%5)*0.35+"s";g.appendChild(b)}
+// Neige
+var n=document.getElementById("neige");
+for(var j=0;j<22;j++){var f=document.createElement("b");f.textContent="❄";f.style.left=(j*4.6+1)+"%";f.style.fontSize=(10+(j*7)%14)+"px";f.style.animationDuration=(15+(j*5)%9)+"s";f.style.animationDelay="-"+((j*3)%17)+"s";n.appendChild(f)}
+// Compte à rebours
+var now=new Date(),noel=new Date(now.getFullYear(),11,25);
+if(now.getTime()>noel.getTime()+864e5)noel.setFullYear(now.getFullYear()+1);
+var d=Math.ceil((noel-now)/864e5),c=document.getElementById("compte");
+c.textContent=d<=0?"🎁 Joyeux Noël ! 🎅":d===1?"🎁 Plus qu’un jour avant Noël !":"🎁 Plus que "+d+" jours avant Noël !";
+c.hidden=false;
+</script>
+</body>
+</html>
